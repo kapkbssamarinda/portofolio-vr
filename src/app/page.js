@@ -10,7 +10,7 @@ const data = {
     role: "IT Support & Junior Web Programmer",
     description: "Lulusan Sistem Informasi dengan pengalaman praktis di bidang IT Support dan Web Development. Memiliki sertifikasi BNSP sebagai Junior Web Programmer dan pengalaman dalam audit sistem logistik serta keuangan.",
     contact: {
-      email: "ramadhany.viany04@gmail.com", // Ganti dengan email asli
+      email: "ramadhany.viany04@proton.me", // Ganti dengan email asli
       phone: "+62 878-8133-1743",      // Ganti dengan no hp asli
       location: "Samarinda, Kalimantan Timur",
       github: "https://github.com/dzramax04", // Ganti jika ada
@@ -112,8 +112,7 @@ export default function Portfolio() {
              <div className="absolute inset-0 bg-gradient-to-tr from-teal-200 to-blue-200 rounded-full blur-2xl opacity-50 animate-pulse"></div>
              <div className="w-64 h-64 relative bg-white p-2 rounded-full shadow-xl">
                 <div className="w-full h-full bg-slate-200 rounded-full overflow-hidden flex items-center justify-center text-slate-400">
-                  {/* GANTI GAMBAR DI SINI: <img src="/foto-viany.jpg" className="w-full h-full object-cover" /> */}
-                  <span>Foto Viany</span>
+                  <img src="/profile/foto_profil.png" alt={`${data.personal.name} - Foto Profil`} className="w-auto h-full max-w-full object-contain" loading="lazy" />
                 </div>
              </div>
           </div>

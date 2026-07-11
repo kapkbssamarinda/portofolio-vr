@@ -39,6 +39,7 @@ const data = {
     name: "Viany Ramadhany",
     role: "IT Support & Junior Web Programmer",
     description: "Lulusan Sistem Informasi dengan pengalaman praktis di bidang IT Support dan Web Development. Memiliki sertifikasi BNSP sebagai Junior Web Programmer dan pengalaman dalam audit sistem logistik serta keuangan.",
+    personalNote: "Saya suka pekerjaan yang prosesnya jelas dan bisa dilacak — mungkin itu sebabnya betah di IT support sekaligus audit sistem.",
     contact: {
       email: "ramadhany.viany04@proton.me",
       phone: "+62 878-8133-1743",
@@ -223,19 +224,22 @@ export default function Portfolio() {
         <div className="grid md:grid-cols-[1fr_300px] lg:grid-cols-[1fr_400px] divide-y md:divide-y-0 md:divide-x divide-border">
           {/* Main Hero Content */}
           <div className="p-8 md:p-16 lg:p-24 flex flex-col justify-center">
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.9] text-foreground mb-8">
+            <h1 className="animate-fade-in-up text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.9] text-foreground mb-8">
               VIANY<br/>RAMADHANY.
             </h1>
             <div className="max-w-xl">
-              <h2 className="text-xl md:text-2xl font-medium mb-6 bg-primary w-fit px-2 py-1 border border-border-subtle">
+              <h2 className="animate-fade-in-up text-xl md:text-2xl font-medium mb-6 bg-primary w-fit px-2 py-1 border border-border-subtle" style={{ animationDelay: '90ms' }}>
                 IT Support & Web Developer
               </h2>
-              <p className="text-lg text-muted leading-relaxed">
+              <p className="animate-fade-in-up text-lg text-muted leading-relaxed" style={{ animationDelay: '180ms' }}>
                 {data.personal.description}
               </p>
+              <p className="animate-fade-in-up italic text-base text-foreground/80 leading-relaxed mt-4" style={{ animationDelay: '260ms' }}>
+                {data.personal.personalNote}
+              </p>
             </div>
-            
-            <div className="mt-12 flex flex-wrap gap-4 font-mono text-sm uppercase">
+
+            <div className="animate-fade-in-up mt-12 flex flex-wrap gap-4 font-mono text-sm uppercase" style={{ animationDelay: '340ms' }}>
               <a href="#projects" className="border border-border px-6 py-3 hover:bg-primary hover:border-border-strong transition-colors flex items-center gap-2">
                 View Specs <ArrowUpRight size={16} />
               </a>
@@ -244,9 +248,9 @@ export default function Portfolio() {
               </a>
             </div>
           </div>
-          
+
           {/* Profile Image & Meta */}
-          <div className="flex flex-col h-full bg-surface/50">
+          <div className="animate-fade-in-up flex flex-col h-full bg-surface/50" style={{ animationDelay: '120ms' }}>
             <div className="flex-grow p-8 flex items-center justify-center border-b border-border">
               <div className="w-full aspect-square relative border border-border bg-white p-2">
                 <Image src="/profile/foto_profil.png" alt={`${data.personal.name} - Foto Profil`} width={400} height={400} sizes="(max-width: 768px) 100vw, 400px" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" priority />

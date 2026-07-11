@@ -1,20 +1,50 @@
-import React from 'react';
-import { Mail, Phone, MapPin, Github, Linkedin, ExternalLink, Briefcase, GraduationCap, Code, Download, ChevronRight } from 'lucide-react';
+"use client";
 
-// =========================================================
-// DATA DIRI VIANY RAMADHANY
-// =========================================================
+import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
+
+// lucide-react's brand icons (Github, Linkedin) are deprecated and slated for
+// removal in v1.0 (https://github.com/lucide-icons/lucide/issues/670), so these
+// are inlined locally instead of depending on an export that will disappear.
+function GithubIcon({ size = 24, className }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ size = 24, className }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+const navItems = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+];
+
 const data = {
   personal: {
     name: "Viany Ramadhany",
     role: "IT Support & Junior Web Programmer",
     description: "Lulusan Sistem Informasi dengan pengalaman praktis di bidang IT Support dan Web Development. Memiliki sertifikasi BNSP sebagai Junior Web Programmer dan pengalaman dalam audit sistem logistik serta keuangan.",
     contact: {
-      email: "ramadhany.viany04@proton.me", // Ganti dengan email asli
-      phone: "+62 878-8133-1743",      // Ganti dengan no hp asli
+      email: "ramadhany.viany04@proton.me",
+      phone: "+62 878-8133-1743",
       location: "Samarinda, Kalimantan Timur",
-      github: "https://github.com/dzramax04", // Ganti jika ada
-      linkedin: "https://linkedin.com/in/vianyrama28", // Ganti jika ada
+      github: "https://github.com/dzramax04",
+      linkedin: "https://linkedin.com/in/vianyrama28",
     }
   },
   experience: [
@@ -22,9 +52,9 @@ const data = {
       company: "Kantor Akuntan Publik Kuncara Budi Santosa dan Rekan",
       branch: "Cabang Samarinda",
       role: "IT Support",
-      period: "2025 - Sekarang",
+      period: "2025 - Now",
       description: "Bertanggung jawab atas pemeliharaan infrastruktur IT, troubleshooting hardware/software, dan mendukung teknis operasional audit.",
-      logo: "/logos/kap.png" // Nanti ganti path ini dengan gambar logomu
+      logo: "/logos/kap.png" 
     },
     {
       company: "Rumah Ulin Arya",
@@ -41,21 +71,24 @@ const data = {
       major: "Junior Web Programmer",
       period: "2024",
       note: "Sertifikasi Kompetensi BNSP",
-      logo: "/logos/bpvp.png"
+      logo: "/logos/bpvp.png",
+      link: "https://bpvpsamarinda.kemnaker.go.id/"
     },
     {
       school: "Universitas Mulia Samarinda",
       major: "S1 Sistem Informasi",
       period: "2018 - 2023",
       note: "Fokus pada pengembangan sistem informasi perusahaan.",
-      logo: "/logos/umulia.png"
+      logo: "/logos/umulia.png",
+      link: "https://psdku.universitasmulia.ac.id/"
     },
     {
       school: "SMK Negeri 5 Samarinda",
       major: "Teknik Komputer dan Jaringan (TKJ)",
       period: "2015 - 2018",
       note: "Dasar jaringan dan troubleshooting komputer.",
-      logo: "/logos/smk5.png"
+      logo: "/logos/smk5.png",
+      link: "https://www.smkn5smr.sch.id/"
     }
   ],
   projects: [
@@ -64,7 +97,7 @@ const data = {
       category: "Web App for Audit",
       tech: ["HTML", "JavaScript", "CSS"],
       description: "Aplikasi berbasis web untuk membantu auditor dalam melakukan sampling unit moneter secara otomatis dan akurat.",
-      link: "#",
+      link: "https://kapkbssamarinda.github.io/MUS-Mode-Template/",
       image: "/projects/mus.png"
     },
     {
@@ -72,106 +105,188 @@ const data = {
       category: "Data Processing Tool",
       tech: ["Python", "Accurate", "MYOB", "CSS", "HTML"],
       description: "Sistem berbasis web untuk membersihkan dan memvalidasi data buku besar dari software akuntansi Accurate dan MYOB.",
-      link: "#",
+      link: "https://kapkbssamarinda-cleandata-accurate.streamlit.app/",
       image: "/projects/clean-data.png"
+    },
+    {
+      title: "Perhitungan Imbalan Pasca Kerja (Metode PUC)",
+      category: "Financial / Actuarial Tool",
+      tech: ["Web App"],
+      description: "Sistem untuk menghitung liabilitas imbalan pasca kerja sebuah perusahaan menggunakan metode Projected Unit Credit (PUC).",
+      link: "https://puc-v2.vercel.app/",
+      image: "/projects/puc.png"
+    },
+    {
+      title: "Tax Merger Pro",
+      category: "Utility Tool",
+      tech: ["PDF Processing"],
+      description: "Automatisasi penggabungan file PDF faktur pajak yang jumlahnya masif untuk menghemat waktu pengerjaan manual.",
+      link: "https://merge-faktur-pajak-kkp.vercel.app/",
+      image: "/projects/tax-merger-pro.png"
+    },
+    {
+      title: "Audit Tracker",
+      category: "Management Dashboard",
+      tech: ["Dashboard System"],
+      description: "Dashboard monitoring untuk partner Akuntan Publik guna melacak dan melihat progres audit klien secara real-time.",
+      link: "https://kapkbssamarinda.github.io/audit-tracker-v1/",
+      image: "/projects/audit-tracker.png"
+    },
+    {
+      title: "Sistem Manajemen Surat",
+      category: "Administration System",
+      tech: ["Tracking System"],
+      description: "Aplikasi untuk melakukan tracking status dokumen guna memastikan surat yang dikirim tercatat dengan rapi.",
+      link: "https://kapkbssamarinda.github.io/manajemen-surat/",
+      image: "/projects/placeholder.png"
+    },
+    {
+      title: "Konverter Rekening Koran (PDF to Excel)",
+      category: "Data Extraction Tool",
+      tech: ["Data Processing"],
+      description: "Tool ekstraksi data untuk mengonversi format laporan rekening koran dari file PDF menjadi format Excel yang siap diolah.",
+      link: "https://rek-kon-konverter.vercel.app/",
+      image: "/projects/rekening-koran.png"
     }
   ]
 };
 
-// =========================================================
-// KOMPONEN PORTFOLIO
-// =========================================================
-
 export default function Portfolio() {
+  const [activeSection, setActiveSection] = useState('about');
+
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    // Last section can be shorter than the observer's detection band and
+    // never cross it, so force-activate it once the page is scrolled to the bottom.
+    const handleScroll = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        setActiveSection(navItems[navItems.length - 1].id);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-800 font-sans selection:bg-teal-100 selection:text-teal-900">
-      
-      {/* --- NAVBAR --- */}
-      <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-200">
-        <div className="container mx-auto px-6 h-16 flex justify-between items-center">
-          <span className="text-xl font-bold bg-gradient-to-r from-teal-600 to-blue-600 bg-clip-text text-transparent">
-            VIANY RAMADHANY
-          </span>
-          <div className="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
-            <a href="#about" className="hover:text-teal-600 transition">Tentang</a>
-            <a href="#experience" className="hover:text-teal-600 transition">Pengalaman</a>
-            <a href="#projects" className="hover:text-teal-600 transition">Project</a>
-            <a href="#education" className="hover:text-teal-600 transition">Pendidikan</a>
-          </div>
-          <a href="#contact" className="px-5 py-2 bg-slate-900 text-white text-sm font-medium rounded-full hover:bg-slate-800 transition">
-            Kontak
-          </a>
-        </div>
-      </nav>
+    <main className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-foreground">
+      <a
+        href="#about"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-primary focus:text-foreground focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:uppercase"
+      >
+        Skip to content
+      </a>
+
+      {/* --- TOP BAR (Sticky Nav) --- */}
+      <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
+        <nav className="grid grid-cols-5 divide-x divide-border font-mono uppercase tracking-wide sm:tracking-wider">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={activeSection === item.id ? 'true' : undefined}
+              className={`p-2 sm:p-4 flex items-center justify-center text-center text-[10px] sm:text-xs transition-colors ${
+                activeSection === item.id
+                  ? 'bg-primary text-foreground font-bold'
+                  : 'text-muted hover:text-foreground hover:bg-surface'
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </header>
 
       {/* --- HERO SECTION --- */}
-      <section id="about" className="pt-32 pb-20 px-6">
-        <div className="container mx-auto max-w-5xl text-center md:text-left md:flex items-center gap-12">
-          {/* Foto Profil Area */}
-          <div className="md:w-1/3 flex justify-center mb-8 md:mb-0 relative">
-             <div className="absolute inset-0 bg-gradient-to-tr from-teal-200 to-blue-200 rounded-full blur-2xl opacity-50 animate-pulse"></div>
-             <div className="w-64 h-64 relative bg-white p-2 rounded-full shadow-xl">
-                <div className="w-full h-full bg-slate-200 rounded-full overflow-hidden flex items-center justify-center text-slate-400">
-                  <img src="/profile/foto_profil.png" alt={`${data.personal.name} - Foto Profil`} className="w-auto h-full max-w-full object-contain" loading="lazy" />
-                </div>
-             </div>
+      <section id="about" className="border-b border-border">
+        <div className="grid md:grid-cols-[1fr_300px] lg:grid-cols-[1fr_400px] divide-y md:divide-y-0 md:divide-x divide-border">
+          {/* Main Hero Content */}
+          <div className="p-8 md:p-16 lg:p-24 flex flex-col justify-center">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.9] text-foreground mb-8">
+              VIANY<br/>RAMADHANY.
+            </h1>
+            <div className="max-w-xl">
+              <h2 className="text-xl md:text-2xl font-medium mb-6 bg-primary w-fit px-2 py-1 border border-border-subtle">
+                IT Support & Web Developer
+              </h2>
+              <p className="text-lg text-muted leading-relaxed">
+                {data.personal.description}
+              </p>
+            </div>
+            
+            <div className="mt-12 flex flex-wrap gap-4 font-mono text-sm uppercase">
+              <a href="#projects" className="border border-border px-6 py-3 hover:bg-primary hover:border-border-strong transition-colors flex items-center gap-2">
+                View Specs <ArrowUpRight size={16} />
+              </a>
+              <a href="#contact" className="border border-border px-6 py-3 hover:bg-primary hover:border-border-strong transition-colors flex items-center gap-2">
+                Contact <ArrowUpRight size={16} />
+              </a>
+            </div>
           </div>
           
-          {/* Text Area */}
-          <div className="md:w-2/3">
-
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-slate-900 leading-tight">
-              Hi, Saya <span className="bg-gradient-to-r from-teal-600 to-blue-600 bg-clip-text text-transparent">{data.personal.name}</span>
-            </h1>
-            <p className="text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl">
-              {data.personal.description}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-              <a href="#contact" className="flex items-center justify-center gap-2 px-7 py-3 bg-teal-600 text-white rounded-xl font-semibold hover:bg-teal-700 transition shadow-lg shadow-teal-600/20">
-                <Mail size={18} /> Hubungi Saya
-              </a>
+          {/* Profile Image & Meta */}
+          <div className="flex flex-col h-full bg-surface/50">
+            <div className="flex-grow p-8 flex items-center justify-center border-b border-border">
+              <div className="w-full aspect-square relative border border-border bg-white p-2">
+                <Image src="/profile/foto_profil.png" alt={`${data.personal.name} - Foto Profil`} width={400} height={400} sizes="(max-width: 768px) 100vw, 400px" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" priority />
+              </div>
+            </div>
+            <div className="p-6 font-mono text-sm grid grid-cols-1 gap-4">
+              <div>
+                <span className="text-muted block mb-1">Location</span>
+                <span className="font-medium">{data.personal.contact.location}</span>
+              </div>
+              <div>
+                <span className="text-muted block mb-1">Role</span>
+                <span className="font-medium">IT Support / Logistics / Web</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* --- EXPERIENCE SECTION (DENGAN LOGO) --- */}
-      <section id="experience" className="py-20 bg-white">
-        <div className="container mx-auto px-6 max-w-4xl">
-          <div className="flex items-center gap-3 mb-12">
-            <div className="p-3 bg-blue-100 rounded-lg text-blue-600">
-              <Briefcase size={24} />
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900">Pengalaman Kerja</h2>
+      {/* --- EXPERIENCE SECTION --- */}
+      <section id="experience" className="border-b border-border">
+        <div className="grid lg:grid-cols-[300px_1fr] divide-y lg:divide-y-0 lg:divide-x divide-border">
+          <div className="p-8 md:p-12 bg-surface/50">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">EXPERIENCE</h2>
+            <p className="font-mono text-sm text-muted mt-4 uppercase">Professional timeline</p>
           </div>
-
-          <div className="space-y-8">
+          
+          <div className="divide-y divide-border">
             {data.experience.map((job, index) => (
-              <div key={index} className="group relative bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row gap-6">
-                
-                {/* Logo Area */}
-                <div className="flex-shrink-0">
-                  <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden">
-                     {/* Placeholder Logo - akan menampilkan text jika gambar tidak ada */}
-                     
-                     {/* Jika file gambar ada, uncomment baris bawah ini: */}
-                     <img src={job.logo} alt={job.company} className="w-full h-full object-contain p-2" />
+              <div key={index} className="grid md:grid-cols-[200px_1fr] divide-y md:divide-y-0 md:divide-x divide-border group hover:bg-primary/10 transition-colors">
+                <div className="p-8 md:p-12 flex flex-col justify-between">
+                  <span className="font-mono text-sm font-bold bg-black text-white w-fit px-2 py-1">{job.period}</span>
+                  <div className="mt-8 w-16 h-16 border border-border bg-white flex items-center justify-center p-2 mix-blend-multiply">
+                     <Image src={job.logo} alt={job.company} width={64} height={64} sizes="64px" className="w-full h-full object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all" />
                   </div>
                 </div>
-
-                {/* Content Area */}
-                <div className="flex-grow">
-                  <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
-                    <div>
-                      <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition">{job.role}</h3>
-                      <p className="font-medium text-slate-700">{job.company}</p>
-                      {job.branch && <p className="text-sm text-slate-500">{job.branch}</p>}
-                    </div>
-                    <span className="mt-2 md:mt-0 px-3 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-full w-fit">
-                      {job.period}
-                    </span>
-                  </div>
-                  <p className="text-slate-600 leading-relaxed text-sm md:text-base">
+                <div className="p-8 md:p-12">
+                  <h3 className="text-2xl font-bold mb-2">{job.role}</h3>
+                  <p className="text-lg font-medium text-muted mb-6">{job.company} {job.branch && `— ${job.branch}`}</p>
+                  <p className="text-foreground leading-relaxed max-w-2xl">
                     {job.description}
                   </p>
                 </div>
@@ -182,41 +297,70 @@ export default function Portfolio() {
       </section>
 
       {/* --- PROJECTS SECTION --- */}
-      <section id="projects" className="py-20 bg-slate-50">
-        <div className="container mx-auto px-6 max-w-6xl">
-          <div className="flex items-center gap-3 mb-12">
-            <div className="p-3 bg-teal-100 rounded-lg text-teal-600">
-              <Code size={24} />
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900">Project Terbaru</h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
+      <section id="projects" className="border-b border-border">
+        <div className="grid lg:grid-cols-[1fr_300px] divide-y lg:divide-y-0 lg:divide-x divide-border">
+          <div className="grid md:grid-cols-2 order-2 lg:order-1">
             {data.projects.map((project, index) => (
-              <div key={index} className="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-teal-300 hover:shadow-xl hover:-translate-y-1 transition duration-300">
-                {/* Container Gambar */}
-                <div className="h-48 overflow-hidden bg-slate-100 border-b border-slate-100 group-hover:opacity-90 transition">
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover object-top" 
+              <div key={index} className={`flex flex-col border-b border-border hover:bg-primary/10 transition-colors ${index % 2 === 0 ? 'md:border-r border-border' : ''}`}>
+                <div className="border-b border-border aspect-video relative overflow-hidden bg-white flex-shrink-0">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    width={800}
+                    height={450}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 800px"
+                    className="w-full h-full object-cover object-top mix-blend-multiply grayscale hover:grayscale-0 transition-all duration-500"
                   />
                 </div>
-                <div className="p-8">
-                  <div className="text-xs font-bold text-teal-600 uppercase tracking-wider mb-2">{project.category}</div>
-                  <h3 className="text-2xl font-bold mb-3 text-slate-900">{project.title}</h3>
-                  <p className="text-slate-600 mb-6 line-clamp-3">
-                    {project.description}
-                  </p>
+                <div className="p-8 flex flex-col flex-grow">
+                  <span className="font-mono text-xs text-muted uppercase mb-4 block">Ref: PRJ-{index+1}</span>
+                  <h3 className="text-2xl font-bold mb-4 tracking-tight">{project.title}</h3>
                   <div className="flex flex-wrap gap-2 mb-6">
                     {project.tech.map((t, i) => (
-                      <span key={i} className="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-md">
+                      <span key={i} className="px-2 py-1 border border-border font-mono text-xs bg-white">
                         {t}
                       </span>
                     ))}
                   </div>
-                  <a href={project.link} className="inline-flex items-center font-bold text-teal-600 hover:text-teal-700 transition">
-                    Lihat Detail <ChevronRight size={16} />
+                  <p className="text-muted leading-relaxed mb-8 flex-grow text-sm">
+                    {project.description}
+                  </p>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-mono text-sm uppercase font-bold hover:text-primary transition-colors mt-auto w-fit">
+                    View System <ArrowUpRight size={16} />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="p-8 md:p-12 bg-primary/20 order-1 lg:order-2">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">PROJECTS</h2>
+            <p className="font-mono text-sm text-muted mt-4 uppercase">System specs</p>
+          </div>
+        </div>
+      </section>
+
+      {/* --- EDUCATION SECTION --- */}
+      <section id="education" className="border-b border-border">
+         <div className="grid lg:grid-cols-[300px_1fr] divide-y lg:divide-y-0 lg:divide-x divide-border">
+          <div className="p-8 md:p-12 bg-surface/50">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">EDUCATION</h2>
+            <p className="font-mono text-sm text-muted mt-4 uppercase">Academic & Certs</p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+            {data.education.map((edu, index) => (
+              <div key={index} className="p-8 hover:bg-primary/10 transition-colors flex flex-col">
+                <div className="w-12 h-12 border border-border bg-white flex items-center justify-center p-2 mb-6">
+                  <Image src={edu.logo} alt={edu.school} width={48} height={48} sizes="48px" className="w-full h-full object-contain grayscale opacity-70" />
+                </div>
+                <div className="font-mono text-xs font-bold bg-primary w-fit px-2 py-1 border border-border-subtle mb-4">{edu.period}</div>
+                <h3 className="text-xl font-bold mb-2 leading-tight">{edu.school}</h3>
+                <p className="font-medium text-foreground mb-4">{edu.major}</p>
+                <div className="mt-auto border-t border-border pt-4">
+                  <p className="text-sm text-muted leading-relaxed mb-4">{edu.note}</p>
+                  <a href={edu.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-mono text-xs uppercase font-bold hover:text-primary transition-colors w-fit">
+                    Visit Site <ArrowUpRight size={14} />
                   </a>
                 </div>
               </div>
@@ -225,80 +369,41 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* --- EDUCATION SECTION (DENGAN LOGO) --- */}
-      <section id="education" className="py-20 bg-white">
-        <div className="container mx-auto px-6 max-w-5xl">
-          <div className="flex items-center gap-3 mb-12">
-            <div className="p-3 bg-purple-100 rounded-lg text-purple-600">
-              <GraduationCap size={24} />
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900">Pendidikan & Sertifikasi</h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {data.education.map((edu, index) => (
-              <div key={index} className="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-purple-200 hover:bg-white hover:shadow-lg transition-all">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 bg-white rounded-lg border border-slate-200 flex items-center justify-center p-1 overflow-hidden">
-                    {/* Placeholder Logo */}
-                    
-                    <img src={edu.logo} className="w-full h-full object-contain" />
-                  </div>
-                  <span className="px-2 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded">
-                    {edu.period}
-                  </span>
-                </div>
-                <h3 className="font-bold text-lg text-slate-900 mb-1">{edu.school}</h3>
-                <p className="text-purple-600 font-medium text-sm mb-3">{edu.major}</p>
-                <p className="text-slate-500 text-sm leading-snug">{edu.note}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* --- CONTACT SECTION --- */}
-      <section id="contact" className="py-24 bg-slate-900 text-white relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-            <div className="absolute right-0 top-0 w-96 h-96 bg-teal-500 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
-        </div>
-
-        <div className="container mx-auto px-6 text-center relative z-10">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Siap untuk Kolaborasi?</h2>
-          <p className="text-slate-400 mb-12 max-w-xl mx-auto">
-            Saya terbuka untuk diskusi mengenai project IT dan peluang kerja sama lainnya.
-          </p>
+      <section id="contact" className="bg-foreground text-white">
+        <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/15">
+          <div className="p-8 md:p-16 lg:p-24 flex flex-col justify-center">
+            <h2 className="text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-6 text-primary">LET'S BUILD.</h2>
+            <p className="text-white/70 text-lg max-w-md leading-relaxed font-mono">
+              Terbuka untuk diskusi proyek IT dan kolaborasi sistem.
+            </p>
+          </div>
           
-          <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-12">
-            <a href={`mailto:${data.personal.contact.email}`} className="flex items-center gap-3 px-6 py-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition border border-white/10">
-              <Mail className="text-teal-400" />
-              <div className="text-left">
-                <div className="text-xs text-slate-400">Email</div>
-                <div className="font-medium text-sm md:text-base">{data.personal.contact.email}</div>
+          <div className="grid grid-cols-1 divide-y divide-white/15 font-mono">
+            <a href={`mailto:${data.personal.contact.email}`} className="p-8 md:p-12 hover:bg-white/5 transition-colors flex items-center justify-between group">
+              <div>
+                <span className="text-white/50 text-xs uppercase block mb-2">Email</span>
+                <span className="text-lg md:text-xl font-medium group-hover:text-primary transition-colors">{data.personal.contact.email}</span>
               </div>
+              <ArrowUpRight size={24} className="text-white/30 group-hover:text-primary transition-colors" />
             </a>
-            <a href="https://wa.me/6287881331743" target="_blank" className="flex items-center gap-3 px-6 py-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition border border-white/10">
-              <Phone className="text-teal-400" />
-              <div className="text-left">
-                <div className="text-xs text-slate-400">WhatsApp</div>
-                <div className="font-medium text-sm md:text-base">{data.personal.contact.phone}</div>
+            
+            <a href="https://wa.me/6287881331743" target="_blank" rel="noopener noreferrer" className="p-8 md:p-12 hover:bg-white/5 transition-colors flex items-center justify-between group">
+              <div>
+                <span className="text-white/50 text-xs uppercase block mb-2">WhatsApp</span>
+                <span className="text-lg md:text-xl font-medium group-hover:text-primary transition-colors">{data.personal.contact.phone}</span>
               </div>
+              <ArrowUpRight size={24} className="text-white/30 group-hover:text-primary transition-colors" />
             </a>
-          </div>
 
-          <div className="flex justify-center gap-6">
-             <a href={data.personal.contact.linkedin} target="_blank" className="p-3 bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition text-slate-400">
-               <Linkedin size={20} />
-             </a>
-             <a href={data.personal.contact.github} target="_blank" className="p-3 bg-slate-800 rounded-full hover:bg-gray-700 hover:text-white transition text-slate-400">
-               <Github size={20} />
-             </a>
-          </div>
-
-          <div className="mt-20 pt-8 border-t border-slate-800 text-slate-500 text-sm">
-            © 2025 Viany Ramadhany. All Rights Reserved. <br/>
-            Build With Gemini AI.
+            <div className="p-8 md:p-12 flex gap-8 bg-white/5">
+              <a href={data.personal.contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-white/70 hover:text-primary transition-colors flex items-center gap-3 py-3 -my-3">
+                <LinkedinIcon size={24} /> <span className="uppercase text-sm">LinkedIn</span>
+              </a>
+              <a href={data.personal.contact.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-white/70 hover:text-primary transition-colors flex items-center gap-3 py-3 -my-3">
+                <GithubIcon size={24} /> <span className="uppercase text-sm">GitHub</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

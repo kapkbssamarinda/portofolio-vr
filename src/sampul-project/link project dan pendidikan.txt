@@ -1,0 +1,13 @@
+link instansi edukasi
+1. BPVP Samarinda : https://bpvpsamarinda.kemnaker.go.id/
+2. Universitas Mulia Samarinda : https://psdku.universitasmulia.ac.id/
+3. SMKN 5 Samarinda : https://www.smkn5smr.sch.id/
+
+link project 
+1. Sistem Monetary Unit Sampling (MUS) : https://kapkbssamarinda.github.io/MUS-Mode-Template/
+2. Sistem Clean Data Buku Besar : https://kapkbssamarinda-cleandata-accurate.streamlit.app/
+3. Perhitungan Imbalan Pasca Kerja (Metode PUC) : https://puc-v2.vercel.app/
+4. Tax Merger Pro : https://merge-faktur-pajak-kkp.vercel.app/
+5. Audit Tracker : https://kapkbssamarinda.github.io/audit-tracker-v1/
+6. Manajemen Surat : https://kapkbssamarinda.github.io/manajemen-surat/
+7. Konverter Rekening Koran (PDF to Excel) : https://rek-kon-konverter.vercel.app/

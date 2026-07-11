@@ -96,7 +96,7 @@ const data = {
     {
       title: "Sistem Monetary Unit Sampling (MUS)",
       category: "Web App for Audit",
-      tech: ["HTML", "JavaScript", "CSS"],
+      tech: ["JavaScript", "Bootstrap", "jsPDF"],
       description: "Aplikasi berbasis web untuk membantu auditor dalam melakukan sampling unit moneter secara otomatis dan akurat.",
       link: "https://kapkbssamarinda.github.io/MUS-Mode-Template/",
       image: "/projects/mus.png"
@@ -104,7 +104,7 @@ const data = {
     {
       title: "Sistem Clean Data Buku Besar",
       category: "Data Processing Tool",
-      tech: ["Python", "Accurate", "MYOB", "CSS", "HTML"],
+      tech: ["Python", "Streamlit"],
       description: "Sistem berbasis web untuk membersihkan dan memvalidasi data buku besar dari software akuntansi Accurate dan MYOB.",
       link: "https://kapkbssamarinda-cleandata-accurate.streamlit.app/",
       image: "/projects/clean-data.png"
@@ -112,7 +112,7 @@ const data = {
     {
       title: "Perhitungan Imbalan Pasca Kerja (Metode PUC)",
       category: "Financial / Actuarial Tool",
-      tech: ["Web App"],
+      tech: ["Next.js", "Tailwind CSS"],
       description: "Sistem untuk menghitung liabilitas imbalan pasca kerja sebuah perusahaan menggunakan metode Projected Unit Credit (PUC).",
       link: "https://puc-v2.vercel.app/",
       image: "/projects/puc.png"
@@ -120,7 +120,7 @@ const data = {
     {
       title: "Tax Merger Pro",
       category: "Utility Tool",
-      tech: ["PDF Processing"],
+      tech: ["Next.js", "Tailwind CSS"],
       description: "Automatisasi penggabungan file PDF faktur pajak yang jumlahnya masif untuk menghemat waktu pengerjaan manual.",
       link: "https://merge-faktur-pajak-kkp.vercel.app/",
       image: "/projects/tax-merger-pro.png"
@@ -128,7 +128,7 @@ const data = {
     {
       title: "Audit Tracker",
       category: "Management Dashboard",
-      tech: ["Dashboard System"],
+      tech: ["JavaScript", "Bootstrap"],
       description: "Dashboard monitoring untuk partner Akuntan Publik guna melacak dan melihat progres audit klien secara real-time.",
       link: "https://kapkbssamarinda.github.io/audit-tracker-v1/",
       image: "/projects/audit-tracker.png"
@@ -136,7 +136,7 @@ const data = {
     {
       title: "Sistem Manajemen Surat",
       category: "Administration System",
-      tech: ["Tracking System"],
+      tech: ["JavaScript", "SheetJS"],
       description: "Aplikasi untuk melakukan tracking status dokumen guna memastikan surat yang dikirim tercatat dengan rapi.",
       link: "https://kapkbssamarinda.github.io/manajemen-surat/",
       image: "/projects/placeholder.png"
@@ -144,7 +144,7 @@ const data = {
     {
       title: "Konverter Rekening Koran (PDF to Excel)",
       category: "Data Extraction Tool",
-      tech: ["Data Processing"],
+      tech: ["React", "Vite", "Tailwind CSS"],
       description: "Tool ekstraksi data untuk mengonversi format laporan rekening koran dari file PDF menjadi format Excel yang siap diolah.",
       link: "https://rek-kon-konverter.vercel.app/",
       image: "/projects/rekening-koran.png"
